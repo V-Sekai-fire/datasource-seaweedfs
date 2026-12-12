@@ -27,7 +27,7 @@ jobs:
       - name: Fetch FDB assets, verify, unpack headers
         shell: pwsh
         run: |
-          $b = "https://github.com/V-Sekai-fire/datasource-foundationdb/releases/download/$env:FDB_TAG"
+          $b = "https://github.com/V-Sekai-fire/datasource-foundationdb-layers/releases/download/$env:FDB_TAG"
           foreach ($f in 'SHA256SUMS.windows','fdb_c.windows.x86_64.dll','foundationdb-7.3.82-SNAPSHOT-x64.msi') {
             curl.exe -sSfL -o $f "$b/$f"
           }
@@ -140,7 +140,7 @@ jobs:
 
           # --- inputs, each checked by sha256
           Copy-Item weed-art\weed.windows.x86_64.exe "$g\weed.exe"
-          $b = "https://github.com/V-Sekai-fire/datasource-foundationdb/releases/download/$env:FDB_TAG"
+          $b = "https://github.com/V-Sekai-fire/datasource-foundationdb-layers/releases/download/$env:FDB_TAG"
           foreach ($f in 'SHA256SUMS.windows','fdbserver.windows.x86_64.exe','fdbcli.windows.x86_64.exe','fdb_c.windows.x86_64.dll') { curl.exe -sSfL -o "$g\$f" "$b/$f" }
 
           # fdbbackup/backup_agent/fdbrestore are not loose release assets; they live only inside the MSI.
