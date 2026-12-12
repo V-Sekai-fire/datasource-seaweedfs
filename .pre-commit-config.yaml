@@ -7,13 +7,14 @@ repos:
     hooks:
       - id: check-merge-conflict
         args: [--assume-in-merge]
+        exclude: '^seaweed\-block/internal/invcheck/testdata/conflict\-markers\.fixture$'
       - id: check-case-conflict
       - id: check-added-large-files
         args: [--maxkb=1024]
       - id: detect-private-key
-        exclude: '^seaweed\-volume/src/main\.rs$|^seaweed\-volume/src/server/grpc_client\.rs$|^seaweed\-worker/crates/lance/src/tls\.rs$|^telemetry/DEPLOYMENT\.md$|^unmaintained/local\-nginx/key\.pem$|^weed/server/volume_grpc_remote_test\.go$'
+        exclude: '^seaweed\-volume/src/main\.rs$|^seaweed\-volume/src/server/grpc_client\.rs$|^seaweed\-worker/crates/lance/src/tls\.rs$|^telemetry/DEPLOYMENT\.md$|^unmaintained/local\-nginx/key\.pem$|^weed/server/volume_grpc_remote_test\.go$|^seaweed\-block/cmd/sw\-block/log_collect_test\.go$|^seaweed\-common/src/testdata/ed25519\.pem$|^seaweed\-common/src/testdata/ed448\.pem$|^seaweed\-common/src/testdata/mldsa44\.pem$|^seaweed\-common/src/testdata/p256\.pem$|^seaweed\-volume/src/security/tls\.rs$|^seaweed\-worker/crates/lance/tests/tls/a\.key$|^seaweed\-worker/crates/lance/tests/tls/b\.key$|^weed/shell/command_remote_configure_test\.go$'
       - id: check-yaml
-        exclude: '^k8s/charts/seaweedfs/templates/admin/|^k8s/charts/seaweedfs/templates/all\-in\-one/|^k8s/charts/seaweedfs/templates/cert/|^k8s/charts/seaweedfs/templates/cosi/|^k8s/charts/seaweedfs/templates/filer/|^k8s/charts/seaweedfs/templates/master/|^k8s/charts/seaweedfs/templates/s3/|^k8s/charts/seaweedfs/templates/sftp/|^k8s/charts/seaweedfs/templates/shared/|^k8s/charts/seaweedfs/templates/volume/|^k8s/charts/seaweedfs/templates/worker/worker\-deployment\.yaml$|^k8s/charts/seaweedfs/templates/worker/worker\-service\.yaml$|^k8s/charts/seaweedfs/templates/worker/worker\-servicemonitor\.yaml$'
+        exclude: '^k8s/charts/seaweedfs/templates/admin/|^k8s/charts/seaweedfs/templates/all\-in\-one/|^k8s/charts/seaweedfs/templates/cert/|^k8s/charts/seaweedfs/templates/cosi/|^k8s/charts/seaweedfs/templates/filer/|^k8s/charts/seaweedfs/templates/master/|^k8s/charts/seaweedfs/templates/s3/|^k8s/charts/seaweedfs/templates/sftp/|^k8s/charts/seaweedfs/templates/shared/|^k8s/charts/seaweedfs/templates/volume/|^k8s/charts/seaweedfs/templates/worker/worker\-deployment\.yaml$|^k8s/charts/seaweedfs/templates/worker/worker\-service\.yaml$|^k8s/charts/seaweedfs/templates/worker/worker\-servicemonitor\.yaml$|^k8s/charts/seaweedfs/templates/vector/|^seaweed\-block/charts/seaweed\-block/templates/|^seaweed\-block/deploy/k8s/|^seaweed\-block/examples/kubernetes/basic\-app/storageclass\-pvc\.yaml$|^seaweed\-block/internal/legacy/testrunner/scenarios/testdata/t3c\-durable\-(fsync\-boundary|wal\-replay)\.yaml$'
       - id: check-toml
       - id: check-json
       - id: check-xml
